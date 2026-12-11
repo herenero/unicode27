@@ -1,4 +1,4 @@
-/* 메인 화면부터 소식 안내까지 섹션별 스타일 */
+﻿/* 메인 화면부터 소식 안내까지 섹션별 스타일 */
 .hero {
   position: relative;
   overflow: hidden;
@@ -463,5 +463,107 @@
   .organization-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+}
+
+.thanks {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      90% 70% at 50% -10%,
+      rgb(64 66 255 / 42%),
+      rgb(36 38 255 / 10%) 45%,
+      transparent 75%
+    ),
+    linear-gradient(180deg, #0d0e1c 0%, #111218 55%, #0b0b11 100%);
+  color: white;
+  text-align: center;
+
+  /* 섹션 높이와 요소 사이 간격. 간격을 바꿔도 섹션 높이는 그대로입니다. */
+  --thanks-height: 648px;
+  --thanks-title-gap: 58px; /* 제목 ↔ 본문 */
+  --thanks-paragraph-gap: 10px; /* 본문 문단 사이 */
+  --thanks-button-gap: 74px; /* 본문 ↔ 버튼 */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--thanks-height);
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* 위쪽 가장자리의 가는 빛줄기 */
+.thanks::before {
+  content: '';
+  position: absolute;
+  inset: 0 15% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(150 152 255 / 70%), transparent);
+  z-index: -1;
+}
+
+.thanks-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.thanks h2 {
+  white-space: pre-line;
+  margin: 0 0 var(--thanks-title-gap);
+}
+
+.thanks .body-copy {
+  color: #c4c7d0;
+  max-width: none;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.thanks .body-copy + .body-copy {
+  margin-top: var(--thanks-paragraph-gap);
+}
+
+.thanks-button {
+  margin-top: var(--thanks-button-gap);
+  min-height: 64px;
+  gap: 64px;
+  padding: 20px 34px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: 0 0 36px rgb(36 38 255 / 32%);
+}
+
+.thanks-button span {
+  font-size: 22px;
+}
+
+.thanks-button:hover {
+  color: white;
+  box-shadow: 0 0 44px rgb(36 38 255 / 50%);
+}
+
+@media (max-width: 640px) {
+  .thanks {
+    --thanks-height: 472px;
+    --thanks-title-gap: 38px;
+    --thanks-button-gap: 58px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .thanks-button {
+    min-height: 58px;
+    gap: 40px;
+    padding: 18px 28px;
+    font-size: 15px;
   }
 }

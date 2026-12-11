@@ -5,6 +5,7 @@ import Program from './sections/Program';
 import Guide from './sections/Guide';
 import Hero from './sections/Hero';
 import Organization from './sections/Organization';
+import Thanks from './sections/Thanks';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { pageFromPath } from './utils/paths';
 
@@ -69,6 +70,7 @@ export default function App() {
       <Header currentPage={page} />
       <main id="main" key={page} ref={mainRef} tabIndex={-1}>
         {Page === About && <Hero />}
+        {Page === About && <Thanks />}
         <Page />
         {Page === About && <Organization />}
       </main>
